@@ -90,7 +90,10 @@ class PluginManager:
     Handles plugin discovery, loading, lifecycle management
     """
     
-    def __init__(self, plugins_directory: str = "/app/plugins"):
+    def __init__(self, plugins_directory: str = None):
+        if plugins_directory is None:
+            # Use environment variable or default to relative path
+            plugins_directory = os.getenv("PLUGINS_DIRECTORY", "./plugins")
         self.plugins_directory = Path(plugins_directory)
         self.loaded_plugins: Dict[str, PluginInterface] = {}
         self.plugin_metadata: Dict[str, PluginMetadata] = {}
